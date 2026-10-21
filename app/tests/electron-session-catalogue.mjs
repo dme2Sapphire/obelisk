@@ -271,6 +271,11 @@ async function run() {
   await win.webContents.executeJavaScript("document.querySelector('.session-scroll').scrollTop = document.querySelector('.session-scroll').scrollHeight");
   await check(win, `${rows}.length > 0 && ${rows}.length < 80 && document.querySelector('.srow.noise')`,
     'expanded quiet sessions are virtualized and reachable');
+  await check(win, `(() => {
+    const row = document.querySelector('.srow.noise');
+    const id = row?.dataset.sessionId || '';
+    return id.length > 0 && row.querySelector('.srow-title')?.textContent.trim() === '(untitled)-claude-' + id.slice(0, 8);
+  })()`, 'an untitled session names its provider and id prefix instead of a bare placeholder');
   const quietRows = await win.webContents.executeJavaScript(`${rows}.length`);
   await win.webContents.executeJavaScript("document.querySelector('.session-scroll').scrollTop = 0");
   await check(win, `!document.querySelector('.srow.noise')`, 'quiet rows unmount outside overscan');
@@ -285,6 +290,8 @@ async function run() {
     return id;
   })()`, 'selecting a remounted quiet session');
   await check(win, `document.querySelector('[data-uuid="${quietId}-message"]')`, 'expanded quiet session opens its detail');
+  await check(win, `document.querySelector('.session-header')?.textContent.includes('(untitled)-claude-${quietId.slice(0, 8)}')`,
+    'an untitled session detail header names its provider and id prefix');
   assert.ok(calls.filter(([kind]) => kind === 'catalogue').every(([, opts]) => opts.limit <= 100), 'catalogue IPC stays bounded');
   assert.ok(Math.max(...pageBytes) < 100_000, 'no catalogue response transfers an unbounded IPC payload');
   if (process.env.OBELISK_CATALOGUE_BENCH) {

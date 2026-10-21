@@ -6,7 +6,7 @@ import { computed, ref, shallowRef, watch, nextTick, onMounted, onUnmounted } fr
 import { useVirtualizer } from '@tanstack/vue-virtual';
 import { useRouter } from 'vue-router';
 import { state } from '../store.js';
-import { highlightPlain, escapeHTML, formatProjectLabel, fmtListTime } from '../utils.js';
+import { highlightPlain, escapeHTML, formatProjectLabel, formatSessionTitle, fmtListTime } from '../utils.js';
 
 defineOptions({ name: 'SessionList' });
 
@@ -126,7 +126,7 @@ watch(virtualRows, rows => {
 }, { immediate: true });
 
 function titleHTML(session) {
-  return highlightPlain(session.title || '(untitled)', state.query.trim());
+  return highlightPlain(formatSessionTitle(session), state.query.trim());
 }
 
 function projectLabel(session) {

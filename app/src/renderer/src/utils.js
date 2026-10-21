@@ -6,6 +6,7 @@ import { state } from './store.js';
 import { markFileReferences, mayContainFileReference } from './file-references.mjs';
 import { isSafeImageSource, sessionMarked } from './markdown-image-renderer.js';
 import { SESSION_IMAGE_TAG } from './session-image-contract.js';
+import { activitySourceKey } from './activity-ledger.mjs';
 
 function pad2(n) { return String(n).padStart(2, '0'); }
 
@@ -150,6 +151,25 @@ export function fmtTooltipDate(isoDay) {
   if (d.getFullYear() === thisYear) return `${months[d.getMonth()]} ${day}${suffix}`;
   return `${months[d.getMonth()]} ${day}${suffix}, ${d.getFullYear()}`;
 }
+
+// --- Session title ---
+
+// Obelisk prefixes a stored session id with its owner (`codex:<native>`,
+// `pi:<native>:<scope>`), so the id the harness itself recognises is only
+// recoverable by removing that prefix. `zcode` orders its segments the other way
+// round, which leaves a database-path hash under this rule.
+function nativeSessionId(session, source) {
+  const id = String(session?.id || '');
+  return id.startsWith(`${source}:`) ? id.slice(source.length + 1) : id;
+}
+
+export function formatSessionTitle(session) {
+  if (session?.title) return session.title;
+  const source = activitySourceKey(session);
+  const id = nativeSessionId(session, source);
+  return id ? `(untitled)-${source}-${id.slice(0, 8)}` : `(untitled)-${source}`;
+}
+
 
 export function formatProjectLabel(slug) {
   if (!slug) return '(no project)';

@@ -25,7 +25,8 @@ import FlapNumber from '../components/FlapNumber.vue';
 import SessionTimelineRow from '../components/SessionTimelineRow.vue';
 import {
   fmtRelative,
-  formatProjectLabel
+  formatProjectLabel,
+  formatSessionTitle
 } from '../utils.js';
 import { sourceColor, sourceLabel } from '../source-catalog.mjs';
 
@@ -490,7 +491,7 @@ function navigateToSubagent(agentId) {
               via {{ sourceLabel(session.source, state.sources) }}
             </span>
           </div>
-          <div class="session-title">{{ session.title || '(untitled)' }}</div>
+          <div class="session-title">{{ formatSessionTitle(session) }}</div>
           <div class="session-meta-inline">
             <span>created {{ fmtRelative(new Date(session.started_at || 0).getTime()) }}</span>
             <span class="dot"></span>

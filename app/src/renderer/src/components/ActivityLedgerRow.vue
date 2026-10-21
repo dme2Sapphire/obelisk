@@ -3,7 +3,7 @@
 
 <script setup>
 import { computed } from 'vue';
-import { formatProjectLabel } from '../utils.js';
+import { formatProjectLabel, formatSessionTitle } from '../utils.js';
 import { activitySessionMetaParts } from '../activity-ledger.mjs';
 import { state } from '../store.js';
 
@@ -32,7 +32,7 @@ const metaParts = computed(() => activitySessionMetaParts(props.session, {
     type="button"
     @click="emit('open', session.id)"
   >
-    <span class="ledger-item-title">{{ session.title || '(untitled)' }}</span>
+    <span class="ledger-item-title">{{ formatSessionTitle(session) }}</span>
     <span class="ledger-item-meta">
       <template v-for="(part, index) in metaParts" :key="`${part.kind}-${index}`">
         <span v-if="index" class="meta-separator">·</span>
