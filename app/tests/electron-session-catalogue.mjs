@@ -1,5 +1,6 @@
 // Copyright (C) 2026 tommy0103 and contributors.
 // SPDX-License-Identifier: AGPL-3.0-only
+// Modified 2026-10-21 by dme2Sapphire: assert the untitled-session title in the catalogue and detail header.
 
 import { app, BrowserWindow, ipcMain } from 'electron';
 import assert from 'node:assert/strict';

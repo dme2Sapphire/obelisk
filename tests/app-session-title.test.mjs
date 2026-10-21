@@ -1,5 +1,6 @@
 // Copyright (C) 2026 tommy0103 and contributors.
 // SPDX-License-Identifier: AGPL-3.0-only
+// Added 2026-10-21 by dme2Sapphire as part of this fork.
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
