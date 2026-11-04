@@ -28,11 +28,14 @@ Upstream base: `f5d2cd3c46a98c173a18058cea32a25796819829` (2026-10-21,
 | 2026-10-21 | `app/src/renderer/src/components/ActivityLedgerRow.vue` | Use `formatSessionTitle` for activity rows. |
 | 2026-10-21 | `app/tests/electron-session-catalogue.mjs` | End-to-end assertions for the untitled-session title in the catalogue and the detail header. |
 | 2026-10-21 | `tests/app-session-title.test.mjs` | New file: unit tests for `formatSessionTitle` across every provider's stored id shape. |
+| 2026-11-04 | `app/src/renderer/src/utils.js` | Strip the harness's `session-` role prefix before taking the 8-character native-id prefix, so DeepSeek and Kimi untitled sessions (whose native id is `session-<uuid>`) stay distinguishable. |
+| 2026-11-04 | `tests/app-session-title.test.mjs` | Cover the `session-` role prefix, including a source this fork does not know. |
 
 ## Commits on this branch
 
 - `b78f58d` — feat(app): name the provider and native id for untitled sessions
 - `96fb6fe` — fix(core): index human messages sent mid-turn
+- `bf8bd3f` — fix(app): skip the session- role prefix in untitled titles
 
 The complete corresponding source for this fork is available at
 <https://github.com/dme2Sapphire/obelisk> (branch `personal`).
