@@ -1,6 +1,7 @@
 // Copyright (C) 2026 tommy0103 and contributors.
 // SPDX-License-Identifier: AGPL-3.0-only
 // Added 2026-10-21 by dme2Sapphire as part of this fork.
+// Modified 2026-11-04 by dme2Sapphire: cover the `session-` role prefix.
 
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -14,6 +15,8 @@ const untitled = [
   ['claude', 'a1b2c3d4-e5f6-7890-abcd-ef1234567890', '(untitled)-claude-a1b2c3d4'],
   ['codex', 'codex:01a0ecb0-ec3c-75a3-9fe6-484c18b5cb8e', '(untitled)-codex-01a0ecb0'],
   ['kimi', 'kimi:sess-abc123', '(untitled)-kimi-sess-abc'],
+  ['kimi', 'kimi:session-index-1', '(untitled)-kimi-index-1'],
+  ['deepseek', 'deepseek:session-d3b38794-3013-4649-b63e-aff97daa9b19:81e2b072', '(untitled)-deepseek-d3b38794'],
   ['pi', 'pi:abc%2Fdef:9f3a1b2c4d5e', '(untitled)-pi-abc%2Fde'],
   ['omp', 'omp:abc%2Fdef:9f3a1b2c4d5e', '(untitled)-omp-abc%2Fde'],
   ['deepseek', 'deepseek:tree-7:9f3a1b2c4d5e', '(untitled)-deepseek-tree-7:9'],
@@ -26,6 +29,12 @@ test('an untitled session names its provider and the native id prefix', () => {
   for (const [source, id, expected] of untitled) {
     assert.equal(formatSessionTitle({ id, source, title: null }), expected, `${source} (${id})`);
   }
+});
+
+test('the role prefix is skipped for a source this fork does not know', () => {
+  assert.equal(
+    formatSessionTitle({ id: 'acme:session-9f8e7d6c:scope', source: 'acme', title: null }),
+    '(untitled)-acme-9f8e7d6c');
 });
 
 test('the provider prefix is stripped even when the source differs in case', () => {
