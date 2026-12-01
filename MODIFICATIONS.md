@@ -13,29 +13,39 @@ Under AGPL-3.0 §5, this file records the files changed relative to upstream, th
 date of each change, and what changed. Each modified file also carries a
 prominent modification notice in its header.
 
-Upstream base: `f5d2cd3c46a98c173a18058cea32a25796819829` (2026-10-21,
-"feat(core): add incremental OpenCode transcript provider (#237)").
+Upstream base: `703388d79ed719e66157fd8e13aa48203480a65c` (2026-11-30,
+"fix(query): reject unsupported retrieval helper options (#338)").
 
 ## Changes
 
 | Date | File | Change |
 | --- | --- | --- |
-| 2026-10-21 | `packages/core/src/providers/claude.ts` | Parse `attachment` records of type `queued_command` whose `origin.kind` is `human` as user messages, so a message sent mid-turn (e.g. after backgrounding a tool with Ctrl+X Ctrl+S) is indexed. Background task notifications share the attachment type and are excluded. |
-| 2026-10-21 | `tests/claude-parse.test.mjs` | Cover the mid-turn human message, and assert that a task-notification attachment is not indexed as a user message. |
-| 2026-10-21 | `app/src/renderer/src/utils.js` | Add `formatSessionTitle`: an untitled session renders as `(untitled)-<source>-<native id prefix>`, stripping obelisk's own `<source>:` namespace. |
+| 2026-10-21 | `app/src/renderer/src/session-title.mjs` | `formatSessionTitle`: an untitled session renders as `(untitled)-<source>-<native id prefix>`, stripping obelisk's own `<source>:` namespace. Moved out of `utils.js` on 2026-12-01 so the rule is testable without the browser bundle. |
 | 2026-10-21 | `app/src/renderer/src/views/SessionList.vue` | Use `formatSessionTitle` for catalogue rows (still escaped and query-highlighted). |
 | 2026-10-21 | `app/src/renderer/src/views/SessionDetail.vue` | Use `formatSessionTitle` for the detail header. |
 | 2026-10-21 | `app/src/renderer/src/components/ActivityLedgerRow.vue` | Use `formatSessionTitle` for activity rows. |
 | 2026-10-21 | `app/tests/electron-session-catalogue.mjs` | End-to-end assertions for the untitled-session title in the catalogue and the detail header. |
 | 2026-10-21 | `tests/app-session-title.test.mjs` | New file: unit tests for `formatSessionTitle` across every provider's stored id shape. |
-| 2026-11-04 | `app/src/renderer/src/utils.js` | Strip the harness's `session-` role prefix before taking the 8-character native-id prefix, so DeepSeek and Kimi untitled sessions (whose native id is `session-<uuid>`) stay distinguishable. |
+| 2026-11-04 | `app/src/renderer/src/session-title.mjs` | Strip the harness's `session-` role prefix before taking the 8-character native-id prefix, so DeepSeek and Kimi untitled sessions (whose native id is `session-<uuid>`) stay distinguishable. |
 | 2026-11-04 | `tests/app-session-title.test.mjs` | Cover the `session-` role prefix, including a source this fork does not know. |
+
+## Rebase history
+
+- 2026-12-01: rebased onto upstream `703388d`. Dropped the fork's own Claude
+  mid-turn parser change and its test (`96fb6fe`), because upstream #334 now
+  ships a more complete implementation: image and mixed prompt blocks,
+  fork-safe attachment identity, parent-link and Raw parity, and automatic
+  replay of existing indexes.
+- 2026-12-01: moved `formatSessionTitle` from `utils.js` to
+  `session-title.mjs` so the rule is testable without the browser bundle;
+  `utils.js` is unmodified again.
 
 ## Commits on this branch
 
-- `b78f58d` — feat(app): name the provider and native id for untitled sessions
-- `96fb6fe` — fix(core): index human messages sent mid-turn
-- `bf8bd3f` — fix(app): skip the session- role prefix in untitled titles
+- `393987b` — feat(app): name the provider and native id for untitled sessions
+- `997fce2` — docs: disclose fork modifications under AGPL-3.0 §5
+- `e92061a` — fix(app): skip the session- role prefix in untitled titles
+- `110691e` — docs: record the 2026-11-04 title-prefix fix
 
 The complete corresponding source for this fork is available at
 <https://github.com/dme2Sapphire/obelisk> (branch `personal`).

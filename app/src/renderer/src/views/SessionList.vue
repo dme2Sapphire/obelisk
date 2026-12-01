@@ -7,7 +7,8 @@ import { computed, ref, shallowRef, watch, nextTick, onMounted, onUnmounted } fr
 import { useVirtualizer } from '@tanstack/vue-virtual';
 import { useRouter } from 'vue-router';
 import { state } from '../store.js';
-import { highlightPlain, escapeHTML, formatProjectLabel, formatSessionTitle, fmtListTime } from '../utils.js';
+import { highlightPlain, escapeHTML, formatProjectLabel, fmtListTime } from '../utils.js';
+import { formatSessionTitle } from '../session-title.mjs';
 
 defineOptions({ name: 'SessionList' });
 

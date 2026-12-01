@@ -1,14 +1,11 @@
 // Copyright (C) 2026 tommy0103 and contributors.
 // SPDX-License-Identifier: AGPL-3.0-only
-// Modified 2026-10-21 by dme2Sapphire: format untitled session titles with provider and native id.
-// Modified 2026-11-04 by dme2Sapphire: skip the `session-` role prefix so the bounded id stays distinguishing.
 
 import DOMPurify from 'dompurify';
 import { state } from './store.js';
 import { markFileReferences, mayContainFileReference } from './file-references.mjs';
 import { isSafeImageSource, sessionMarked } from './markdown-image-renderer.js';
 import { SESSION_IMAGE_TAG } from './session-image-contract.js';
-import { activitySourceKey } from './activity-ledger.mjs';
 
 function pad2(n) { return String(n).padStart(2, '0'); }
 
@@ -153,32 +150,6 @@ export function fmtTooltipDate(isoDay) {
   if (d.getFullYear() === thisYear) return `${months[d.getMonth()]} ${day}${suffix}`;
   return `${months[d.getMonth()]} ${day}${suffix}, ${d.getFullYear()}`;
 }
-
-// --- Session title ---
-
-// Obelisk prefixes a stored session id with its owner (`codex:<native>`,
-// `pi:<native>:<scope>`), so the id the harness itself recognises is only
-// recoverable by removing that prefix. `zcode` orders its segments the other way
-// round, which leaves a database-path hash under this rule.
-const NATIVE_ID_ROLE_PREFIX = 'session-';
-
-function nativeSessionId(session, source) {
-  const id = String(session?.id || '');
-  const namespaced = id.startsWith(`${source}:`) ? id.slice(source.length + 1) : id;
-  // Some harnesses (DeepSeek, Kimi) name the session `session-<uuid>`. Keeping
-  // the role prefix would spend the whole display budget on a constant.
-  return namespaced.startsWith(NATIVE_ID_ROLE_PREFIX)
-    ? namespaced.slice(NATIVE_ID_ROLE_PREFIX.length)
-    : namespaced;
-}
-
-export function formatSessionTitle(session) {
-  if (session?.title) return session.title;
-  const source = activitySourceKey(session);
-  const id = nativeSessionId(session, source);
-  return id ? `(untitled)-${source}-${id.slice(0, 8)}` : `(untitled)-${source}`;
-}
-
 
 export function formatProjectLabel(slug) {
   if (!slug) return '(no project)';

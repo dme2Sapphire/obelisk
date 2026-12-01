@@ -6,7 +6,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
-import { formatSessionTitle } from '../app/src/renderer/src/utils.js';
+import { formatSessionTitle } from '../app/src/renderer/src/session-title.mjs';
 
 // A stored id carries obelisk's own namespace, so the harness-native id is what
 // remains after that prefix is removed. These ids mirror each adapter's

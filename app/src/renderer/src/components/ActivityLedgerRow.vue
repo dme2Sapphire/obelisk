@@ -4,7 +4,8 @@
 
 <script setup>
 import { computed } from 'vue';
-import { formatProjectLabel, formatSessionTitle } from '../utils.js';
+import { formatProjectLabel } from '../utils.js';
+import { formatSessionTitle } from '../session-title.mjs';
 import { activitySessionMetaParts } from '../activity-ledger.mjs';
 import { state } from '../store.js';
 

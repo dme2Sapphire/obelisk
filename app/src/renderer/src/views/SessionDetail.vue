@@ -26,9 +26,9 @@ import FlapNumber from '../components/FlapNumber.vue';
 import SessionTimelineRow from '../components/SessionTimelineRow.vue';
 import {
   fmtRelative,
-  formatProjectLabel,
-  formatSessionTitle
+  formatProjectLabel
 } from '../utils.js';
+import { formatSessionTitle } from '../session-title.mjs';
 import { sourceColor, sourceLabel } from '../source-catalog.mjs';
 
 defineOptions({ name: 'SessionDetail' });
