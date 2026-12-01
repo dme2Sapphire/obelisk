@@ -1,6 +1,5 @@
 // Copyright (C) 2026 tommy0103 and contributors.
 // SPDX-License-Identifier: AGPL-3.0-only
-// Modified 2026-10-21 by dme2Sapphire: cover human messages sent mid-turn.
 
 // Phase 5b golden test: pins the claude adapter's parse() record stream.
 // This is the binding-independent contract — no database is involved. If the
