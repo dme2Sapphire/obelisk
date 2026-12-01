@@ -46,6 +46,10 @@ Upstream base: `703388d79ed719e66157fd8e13aa48203480a65c` (2026-11-30,
 - `997fce2` — docs: disclose fork modifications under AGPL-3.0 §5
 - `e92061a` — fix(app): skip the session- role prefix in untitled titles
 - `110691e` — docs: record the 2026-11-04 title-prefix fix
+- `e8e404d` — chore: adopt the upstream Claude mid-turn fix
+- `0a2ed02` — refactor(app): move the untitled-title rule to a pure module
+
+The commit that updates this list is not listed in it.
 
 The complete corresponding source for this fork is available at
 <https://github.com/dme2Sapphire/obelisk> (branch `personal`).
