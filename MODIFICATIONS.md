@@ -13,8 +13,8 @@ Under AGPL-3.0 §5, this file records the files changed relative to upstream, th
 date of each change, and what changed. Each modified file also carries a
 prominent modification notice in its header.
 
-Upstream base: `703388d79ed719e66157fd8e13aa48203480a65c` (2026-11-30,
-"fix(query): reject unsupported retrieval helper options (#338)").
+Upstream base: `a5f877f041b000d23cfd37aa0888262016185274` (2026-12-01,
+"fix(omp): skip session artifacts in discovery so --build publishes (#340)").
 
 ## Changes
 
@@ -39,15 +39,18 @@ Upstream base: `703388d79ed719e66157fd8e13aa48203480a65c` (2026-11-30,
 - 2026-12-01: moved `formatSessionTitle` from `utils.js` to
   `session-title.mjs` so the rule is testable without the browser bundle;
   `utils.js` is unmodified again.
+- 2026-12-02: fast-forwarded the upstream base to `a5f877f`, picking up the
+  Antigravity CLI provider (#332), the OpenCode store fix (#337) and the omp
+  discovery fix (#340). No fork files overlapped.
 
 ## Commits on this branch
 
-- `393987b` — feat(app): name the provider and native id for untitled sessions
-- `997fce2` — docs: disclose fork modifications under AGPL-3.0 §5
-- `e92061a` — fix(app): skip the session- role prefix in untitled titles
-- `110691e` — docs: record the 2026-11-04 title-prefix fix
-- `e8e404d` — chore: adopt the upstream Claude mid-turn fix
-- `0a2ed02` — refactor(app): move the untitled-title rule to a pure module
+- `25bfba7` — feat(app): name the provider and native id for untitled sessions
+- `a79f611` — docs: disclose fork modifications under AGPL-3.0 §5
+- `6e4af95` — fix(app): skip the session- role prefix in untitled titles
+- `278cb04` — docs: record the 2026-11-04 title-prefix fix
+- `529e06b` — chore: adopt the upstream Claude mid-turn fix
+- `f95accc` — refactor(app): move the untitled-title rule to a pure module
 
 The commit that updates this list is not listed in it.
 
